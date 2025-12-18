@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Abang Sa'a! 🎉</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.7);
+        }
+
+        .music-control:active {
+            transform: scale(0.95);
+        }
+
+        .music-note {
+            display: inline-block;
+            animation: musicBounce 0.5s ease infinite;
+        }
+
+        @keyframes musicBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .card-container {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #ff6b9d;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .emoji-big {
+            font-size: 1.3em;
+            display: inline-block;
+            animation: wiggle 1s ease infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd89b 0%, #19547b 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer h2 {
+            color: #ff6b9d;
+            font-size: 2em;
+            margin-bottom: 15px;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { color: #ff6b9d; }
+            25% { color: #c770f0; }
+            50% { color: #6bcbff; }
+            75% { color: #ffd700; }
+            100% { color: #ff6b9d; }
+        }
+
+        .blessing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatBalloon 5s ease-in-out infinite;
+        }
+
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-30px) translateX(10px); }
+            50% { transform: translateY(-60px) translateX(-10px); }
+            75% { transform: translateY(-30px) translateX(10px); }
+        }
+
+        .balloon:nth-child(1) { background: #ff6b9d; top: 20%; left: 5%; animation-delay: 0s; }
+        .balloon:nth-child(2) { background: #c770f0; top: 60%; left: 10%; animation-delay: 1s; }
+        .balloon:nth-child(3) { background: #6bcbff; top: 40%; right: 5%; animation-delay: 2s; }
+        .balloon:nth-child(4) { background: #ffd700; top: 70%; right: 10%; animation-delay: 1.5s; }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            position: absolute;
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.5em;
+            display: inline-block;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.3); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .cake-icon {
+            font-size: 4em;
+            margin: 20px 0;
+            display: inline-block;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <span class="music-note">🎵</span> Play Music
+    </button>
+
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="header">
+                <h1>HAI ABANG KUUU!!!!! <span class="heart">💖</span></h1>
+                <div class="cake-icon">🎂</div>
+                <div class="age-badge">22 TAHUN <span class="emoji-big">🎉</span></div>
+            </div>
+
+            <div class="content">
+                <p>
+                    Hari ini, tepat pada tanggal <span class="highlight">19 Desember 2025</span>, abang berusia <span class="highlight">22 tahun</span>!! Uhuyy udah bertambah usiaaaaaa <span class="emoji-big">🥳</span>
+                </p>
+
+                <p>
+                    Waw, <span class="heart">❤️</span> terimakasih sudah kuat dan hebat melewati semua pergumulan yang abang alami. Terimakasih juga sudah menjadi abang yang patut dijadikan contoh untuk adik-adiknya, ya meskipun kadang superduper pemarah sampai adeknya ga mood lagi <span class="emoji-big">😅</span>
+                </p>
+
+                <p>
+                    Sekali lagi kami ucapkan <span class="highlight">SELAMAT ULANG TAHUN</span> abang Sa'a! Semoga:
+                </p>
+
+                <p style="padding-left: 20px;">
+                    <span class="heart">💫</span> Panjang umur<br>
+                    <span class="heart">💫</span> Sehat selalu<br>
+                    <span class="heart">💫</span> Selalu menjadi berkat untuk sekitarnya<br>
+                    <span class="heart">💫</span> Dikurangi galau nya (kata mama <span class="emoji-big">🤭</span>)<br>
+                    <span class="heart">💫</span> Selalu sayang sama keluarga<br>
+              
+                </p>
+
+                <p>
+                    Apalagi yaa <span class="emoji-big">🤔</span> Oke segitu dulu dehh <span class="emoji-big">😊</span>
+                </p>
+            </div>
+
+            <div class="footer">
+                <h2>🥳 HAPPY BIRTHDAY ABANG SA'A KAMIIIII 🥳</h2>
+                <h2>🎉🎊🎈🎁🎂🎊🎉</h2>
+                <div class="blessing">
+                    TUHAN YESUS MEMBERKATI <span class="emoji-big">😇</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Happy Birthday melody using Tone.js
+        let isPlaying = false;
+        let synth;
+        let part;
+        const musicBtn = document.getElementById('musicBtn');
+
+        // Happy Birthday melody notes
+        const happyBirthdayMelody = [
+            { note: "C4", duration: "4n", time: 0 },
+            { note: "C4", duration: "8n", time: "0:1" },
+            { note: "D4", duration: "4n", time: "0:1.5" },
+            { note: "C4", duration: "4n", time: "0:2.5" },
+            { note: "F4", duration: "4n", time: "0:3.5" },
+            { note: "E4", duration: "2n", time: "1:0" },
+            
+            { note: "C4", duration: "4n", time: "2:0" },
+            { note: "C4", duration: "8n", time: "2:1" },
+            { note: "D4", duration: "4n", time: "2:1.5" },
+            { note: "C4", duration: "4n", time: "2:2.5" },
+            { note: "G4", duration: "4n", time: "2:3.5" },
+            { note: "F4", duration: "2n", time: "3:0" },
+            
+            { note: "C4", duration: "4n", time: "4:0" },
+            { note: "C4", duration: "8n", time: "4:1" },
+            { note: "C5", duration: "4n", time: "4:1.5" },
+            { note: "A4", duration: "4n", time: "4:2.5" },
+            { note: "F4", duration: "4n", time: "4:3.5" },
+            { note: "E4", duration: "4n", time: "5:0" },
+            { note: "D4", duration: "4n", time: "5:1" },
+            
+            { note: "Bb4", duration: "4n", time: "6:0" },
+            { note: "Bb4", duration: "8n", time: "6:1" },
+            { note: "A4", duration: "4n", time: "6:1.5" },
+            { note: "F4", duration: "4n", time: "6:2.5" },
+            { note: "G4", duration: "4n", time: "6:3.5" },
+            { note: "F4", duration: "2n", time: "7:0" }
+        ];
+
+        async function initAudio() {
+            await Tone.start();
+            synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "sine" },
+                envelope: {
+                    attack: 0.05,
+                    decay: 0.1,
+                    sustain: 0.3,
+                    release: 1
+                }
+            }).toDestination();
+            
+            synth.volume.value = -8;
+
+            part = new Tone.Part((time, note) => {
+                synth.triggerAttackRelease(note.note, note.duration, time);
+            }, happyBirthdayMelody);
+            
+            part.loop = true;
+            part.loopEnd = "8m";
+        }
+
+        async function toggleMusic() {
+            if (!synth) {
+                await initAudio();
+            }
+
+            if (isPlaying) {
+                Tone.Transport.stop();
+                musicBtn.innerHTML = '<span class="music-note">🎵</span> Play Music';
+                isPlaying = false;
+            } else {
+                Tone.Transport.start();
+                part.start(0);
+                musicBtn.innerHTML = '<span class="music-note">🎶</span> Pause Music';
+                isPlaying = true;
+            }
+        }
+
+        // Create confetti
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDelay = Math.random() * 4 + 's';
+            confetti.style.background = ['#ff6b9d', '#c770f0', '#6bcbff', '#ffd700', '#ff9ff3'][Math.floor(Math.random() * 5)];
+            document.body.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>
